@@ -11,32 +11,31 @@ skim_preview() {
 	printf "awk '{ sub(/ *:/,\":\"); \$1 = \$1; print }'\n"
 }
 
+list_packages() {
+	setpriv --pdeathsig TERM paru -Sl --color=always 2>/dev/null |
+		awk '{if (NF > 3) {$4 = "\033[1;33m* ";} print $2, $4 $1;}'
+	code=${PIPESTATUS[0]}
+	[ "$code" -eq 0 ] || printf "%s" "$code" >"$paru_sl_exit_code"
+}
+
 install() {
 	read -ra cmd <<<"$2"
 
 	paru_sl_exit_code=$(mktemp)
-	sk_out=$(mktemp)
+	trap 'rm -f "$paru_sl_exit_code"' EXIT
+	export paru_sl_exit_code
+	export -f list_packages
 
-	cleanup() { rm -f "$paru_sl_exit_code" "$sk_out"; }
-	trap cleanup EXIT
-
-	coproc PKG_FETCH {
-		paru -Sl --color=always 2>/dev/null |
-			awk '{if (NF > 3) {$4 = "\033[1;33m* ";} print $2, $4 $1;}'
-		code=${PIPESTATUS[0]}
-		[ "$code" -ne 0 ] && printf "%s" "$code" >"$paru_sl_exit_code"
-	}
-
-	sk --prompt="$1:" --preview "$(skim_preview -Si)" <&"${PKG_FETCH[0]}" >"$sk_out"
-	[ -n "$PKG_FETCH_PID" ] && kill -TERM "$PKG_FETCH_PID"
+	pkgs=$(SKIM_DEFAULT_COMMAND="exec bash -c list_packages" \
+		sk --prompt="$1:" --preview "$(skim_preview -Si)" </dev/tty |
+		awk '{print $NF "/" $1}')
 
 	[ ! -s "$paru_sl_exit_code" ] || {
 		printf "\033[33;1mwarning:\033[0m failed to fetch the package list" >&2
 		printf " (\"paru -Sl\" failed: exit status: %s)\n" "$(cat "$paru_sl_exit_code")" >&2
 	}
 
-	awk '{print $NF "/" $1}' "$sk_out" |
-		xargs -ro "${cmd[@]}"
+	xargs -ro "${cmd[@]}" <<<"$pkgs"
 }
 
 query() {
