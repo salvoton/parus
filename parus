@@ -4,7 +4,7 @@ version="1.1.6"
 
 export SKIM_DEFAULT_OPTIONS="--ansi --multi --tiebreak=length --inline-info \
 --preview-window=right:60%:wrap --nth 1 --border rounded --marker '*' \
---bind 'tab:toggle,ctrl-i:toggle,ctrl-q:abort' \
+--bind 'tab:toggle,ctrl-h:toggle,ctrl-l:accept,ctrl-q:abort' \
 --bind 'alt-j:preview-down,alt-k:preview-up,change:first' $SKIM_DEFAULT_OPTIONS"
 
 skim_preview() {
@@ -83,9 +83,13 @@ Usage:
     The default action is to search for and install packages.
     A '*' indicates that the package is already installed.
 
-Multiple Selection:
+Key Bindings:
+    Up / Down   -> Move up / down
+    Ctrl + k/j  -> Move up / down
     Tab         -> Select / Deselect
-    Ctrl + i    -> Select / Deselect
+    Ctrl + h    -> Select / Deselect
+    Ctrl + l    -> Confirm selection
+    Alt + k/j   -> Scroll preview up / down
 
 Options:
     h -> Print this message

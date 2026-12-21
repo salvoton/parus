@@ -32,12 +32,16 @@ A '*' indicates that the package is already installed.
 | q        | Show installed packages              |
 | Q        | Show explicitly installed packages   |
 
-### Multiple Selection
+### Key Bindings
 
-| Bind     | Action            |
-|----------|-------------------|
-| Tab      | Select / Deselect |
-| Ctrl + i | Select / Deselect |
+| Bind       | Action                   |
+|------------|--------------------------|
+| Up / Down  | Move up / down           |
+| Ctrl + k/j | Move up / down           |
+| Tab        | Select / Deselect        |
+| Ctrl + h   | Select / Deselect        |
+| Ctrl + l   | Confirm selection        |
+| Alt + k/j  | Scroll preview up / down |
 
 ## Requirements
 
