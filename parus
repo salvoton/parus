@@ -23,7 +23,7 @@ install() {
 	read -ra cmd <<<"$2"
 
 	paru_sl_exit_code=$(mktemp)
-	trap 'rm -f "$paru_sl_exit_code"' EXIT
+	trap 'rm -f "$paru_sl_exit_code"' EXIT HUP
 	export paru_sl_exit_code
 	export -f list_packages
 
