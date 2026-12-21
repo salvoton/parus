@@ -7,7 +7,7 @@ export SKIM_DEFAULT_OPTIONS="--ansi --multi --tiebreak=length --inline-info \
 --bind 'tab:toggle,alt-j:preview-down,alt-k:preview-up,change:first' $SKIM_DEFAULT_OPTIONS"
 
 skim_preview() {
-	printf "COLUMNS=0 paru --color=always %s {1} | " "$1"
+	printf "COLUMNS=0 paru --color=always %s | " "$1"
 	printf "awk '{ sub(/ *:/,\":\"); \$1 = \$1; print }'\n"
 }
 
@@ -27,7 +27,7 @@ install() {
 	export -f list_packages
 
 	pkgs=$(SKIM_DEFAULT_COMMAND="exec bash -c list_packages" \
-		sk --prompt="$1:" --preview "$(skim_preview -Si)" </dev/tty |
+		sk --prompt="$1:" --preview "$(skim_preview "-Si {-1}/{1}")" </dev/tty |
 		awk '{print $NF "/" $1}')
 
 	[ ! -s "$paru_sl_exit_code" ] || {
@@ -42,7 +42,7 @@ query() {
 	read -ra cmd <<<"$3"
 
 	paru "$2" --color=always |
-		sk --prompt="$1:" --preview "$(skim_preview -Qi)" |
+		sk --prompt="$1:" --preview "$(skim_preview "-Qi {1}")" |
 		awk '{print $1}' |
 		xargs -ro "${cmd[@]}"
 }
@@ -62,7 +62,7 @@ upgrade() {
 
 	printf " listed %d package%s\n" "$pkgs_count" "$([ "$pkgs_count" -eq 1 ] || printf s)"
 
-	sk --prompt="u:" --preview "$(skim_preview -Si)" <<<"$pkgs" |
+	sk --prompt="u:" --preview "$(skim_preview "-Si {1}")" <<<"$pkgs" |
 		awk '{print $1}' |
 		xargs -ro paru -S --needed
 }
