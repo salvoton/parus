@@ -8,7 +8,7 @@
 A package search TUI for [Paru](https://github.com/Morganamilo/paru), powered by [Skim](https://github.com/skim-rs/skim).
 It can install, upgrade, remove, and query packages.
 
-[![asciicast](https://asciinema.org/a/wa7QiPqDWUalqB0mFrLeeBx5D.svg)](https://asciinema.org/a/wa7QiPqDWUalqB0mFrLeeBx5D)
+[![asciicast](https://asciinema.org/a/6gMCPw2Uq3AzgqNG.svg)](https://asciinema.org/a/6gMCPw2Uq3AzgqNG)
 
 ## Usage
 
