@@ -42,6 +42,7 @@ A '*' indicates that the package is already installed.
 | Ctrl + h   | Select / Deselect        |
 | Ctrl + l   | Confirm selection        |
 | Alt + k/j  | Scroll preview up / down |
+| Alt + p    | Toggle preview           |
 
 ## Requirements
 
