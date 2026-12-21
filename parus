@@ -5,7 +5,8 @@ version="1.1.6"
 export SKIM_DEFAULT_OPTIONS="--ansi --multi --tiebreak=length --inline-info \
 --preview-window=right:60%:wrap --nth 1 --border rounded --marker '*' \
 --bind 'tab:toggle,ctrl-h:toggle,ctrl-l:accept,ctrl-q:abort' \
---bind 'alt-j:preview-down,alt-k:preview-up,alt-p:toggle-preview,change:first' $SKIM_DEFAULT_OPTIONS"
+--bind 'alt-j:preview-down,alt-k:preview-up,alt-p:toggle-preview,change:first' \
+$SKIM_DEFAULT_OPTIONS"
 
 skim_preview() {
 	printf "COLUMNS=0 paru --color=always %s | " "$1"
