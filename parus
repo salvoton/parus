@@ -24,7 +24,7 @@ install() {
 	pkgs=$(sk --prompt="$1:" --preview "$(skim_preview "-Si {-1}/{1}")" <&3- |
 		awk '{print $NF "/" $1}')
 
-	kill "$paru_pid" 2>/dev/null || wait "$paru_pid" || {
+	pkill -P $$ || wait "$paru_pid" || {
 		code=$?
 		printf "\033[33;1mwarning:\033[0m failed to fetch the package list" >&2
 		printf " (\"paru -Sl\" failed: exit status: %s)\n" "$code" >&2
